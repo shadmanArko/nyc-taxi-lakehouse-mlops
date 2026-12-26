@@ -4,7 +4,7 @@
 
 # ---------- builder: resolve and install into a self-contained venv ----------
 # uv version kept equal to UV_VERSION in .github/workflows/ci.yml and the uv-lock hook rev.
-FROM ghcr.io/astral-sh/uv:0.13.9-python3.13-trixie-slim@sha256:803d2b80b6913e562837d69f037f39bfea80f51ef3f0dd0d8fdffbd95688fd6d AS builder
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.13-trixie-slim@sha256:c6596cb2d83b5631eadfed47fc0e764ff04410627982464a773739d93a8a23a6 AS builder
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # ---------- runtime: slim, non-root, no build tooling ----------
 # Same Python minor and path (/usr/local/bin/python3.13) as the builder, so the venv works as-is.
-FROM python:3.13.18-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS runtime
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS runtime
 
 LABEL org.opencontainers.image.title="taxi-api" \
       org.opencontainers.image.description="NYC taxi trip-duration prediction API" \
